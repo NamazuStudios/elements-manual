@@ -368,9 +368,42 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li><strong>Host Orchestration</strong> (REST API only) optionally selects a <strong>host orchestration strategy</strong> element service that decides who hosts each match. When unset, matches use the platform’s default peer-to-peer host selection.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Each configuration corresponds to its own <strong>matchmaking queue</strong>, supporting multiple modes or player categories within the same application.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Host Orchestration (REST API)</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A matchmaking configuration carries an optional <code>hostOrchestration</code> field. Like the custom matchmaker, it is an <strong>element service reference</strong> with three properties: <strong>Element Name</strong>, <strong>Service Type</strong>, and <strong>Service Name</strong>. It selects the <strong>host orchestration strategy</strong> that decides who hosts each match of the configuration, for example Crossfire’s orchestrated (server-side) hosting.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>When unset</strong> (the default), matches use the platform’s built-in <strong>peer-to-peer</strong> host selection: the first connected participant hosts, with promotion on disconnect.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>When set</strong>, each match resolves the referenced element service and delegates host selection to it. Crossfire ships strategies under the service type <code>dev.getelements.elements.crossfire.api.HostOrchestrationStrategy</code>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The CMS does not expose this field, so set it through the REST API when creating or updating the configuration, for example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>"hostOrchestration": {
+  "elementName": "crossfire",
+  "serviceType": "dev.getelements.elements.crossfire.api.HostOrchestrationStrategy"
+}</code></pre>
+<!-- /wp:code -->
 
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Updating a Matchmaking Configuration</h1>
