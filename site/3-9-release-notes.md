@@ -226,6 +226,14 @@
 <p>The UnixFS transactional persistence layer assumed <code>SecureDirectoryStream</code> support in the JDK's directory streams, which Linux supplies but macOS never does; the modules' test suites could not run on a Mac at all. The garbage-collection, delete, and prune paths now fall back to plain recursive operations where the filesystem does not offer a secure stream. Linux behavior is unchanged.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:heading {"level":3,"anchor":"h-cluster-fabric-restored-on-websocket-transport"} -->
+<h3 id="h-cluster-fabric-restored-on-websocket-transport" class="wp-block-heading">Cluster Fabric Restored on WebSocket Transport</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The real-time (<code>rt-*</code>) subsystem, disabled since Elements 3.0, is replaced outright by a WebSocket-based cluster fabric. Instances form a cluster with DNS SRV or static discovery, dial each other over authenticated persistent WebSocket connections, and route remotely-invokable element calls to whichever worker hosts the target deployment, gated by self-reported capacity. The launch gains a <code>--mode external|worker</code> flag (external is the default and is today's behavior plus a cluster client). The fabric is authenticated end to end: worker nodes reject uncredentialed upgrades with HTTP 401, and dialing nodes present a minted session or an OIDC machine token. New operator-facing configuration lives under <code>dev.getelements.elements.cluster.*</code>; see <a href="cluster-fabric">Cluster Fabric</a> for the full reference and the migration table for the retired <code>rt.*</code> keys.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:paragraph -->
 <p></p>
 <!-- /wp:paragraph -->
