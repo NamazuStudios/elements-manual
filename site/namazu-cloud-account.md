@@ -74,6 +74,18 @@
 <hr class="wp-block-separator has-alpha-channel-opacity"/>
 <!-- /wp:separator -->
 
+<!-- wp:heading {"anchor":"h-display-name"} -->
+<h2 id="h-display-name" class="wp-block-heading">Display Name</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The user name you picked at sign-up is your display name. When a profile is created for your account, whether by the sign-up flow, by the portal's profile backfill, or by automatic profile creation in the Element, the display name is set to the name you picked, never a generated one. The generated identity Elements creates alongside a profile only seeds the avatar image; it does not touch the name. Your display name is what other members see in an organization's member list. See <a href="namazu-cloud-starter-credit">Namazu Cloud Starter Credit</a> for how this works alongside the starter-credit mechanism.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
 <!-- wp:heading {"anchor":"h-related-pages"} -->
 <h2 id="h-related-pages" class="wp-block-heading">Related Pages</h2>
 <!-- /wp:heading -->
@@ -89,6 +101,10 @@
 
 <!-- wp:list-item -->
 <li><a href="namazu-cloud-billing">Namazu Cloud Billing</a>. Setting up the payment method your organization needs</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="namazu-cloud-starter-credit">Namazu Cloud Starter Credit</a>. The free usage a deployment can include with new accounts</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
